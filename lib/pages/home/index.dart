@@ -4,6 +4,7 @@ import 'package:hm_shop/components/home/hmHot.dart';
 import 'package:hm_shop/components/home/hmMoreList.dart';
 import 'package:hm_shop/components/home/hmSlider.dart';
 import 'package:hm_shop/components/home/hmSuggestion.dart';
+import 'package:hm_shop/viewmodels/home.dart';
 
 class HomeView extends StatefulWidget {
   HomeView({Key? key}) : super(key: key);
@@ -13,9 +14,30 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  final List<BannerItem> _bannerList = [
+    BannerItem(
+      id: '1',
+      // imgUrl: 'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/1.jpg',
+      imgUrl:
+          'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meikou/banner/nuandong_sj.png',
+    ),
+    BannerItem(
+      id: '2',
+      // imgUrl: 'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/2.jpg',
+      imgUrl:
+          'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meikou/banner/xinnian_sj.png',
+    ),
+    BannerItem(
+      id: '3',
+      // imgUrl: 'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/3.jpg',
+      imgUrl:
+          'https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meikou/banner/nvshen_sj.png',
+    ),
+  ];
+
   List<Widget> _getScrollChildern() {
     return [
-      SliverToBoxAdapter(child: HmSlider()), //轮播图
+      SliverToBoxAdapter(child: HmSlider(bannerList: _bannerList)), //轮播图
       SliverToBoxAdapter(child: SizedBox(height: 10)), //间距
       // sliverGrid sliverList 只能纵向排列，所以分类只能用listView
       SliverToBoxAdapter(child: HmCategory()), //分类
